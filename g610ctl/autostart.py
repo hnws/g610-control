@@ -11,6 +11,9 @@ from . import APP_ID, APP_NAME
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 ICON_PATH = PACKAGE_DIR / "data" / "g610-control.svg"
+# One-colour tray icon. install.sh puts it in the user's icon theme: desktops only
+# recolour a tray icon to match the panel when it is passed to them by theme name.
+TRAY_ICON_NAME = f"{APP_ID}-symbolic"
 
 
 def launch_command() -> list[str]:

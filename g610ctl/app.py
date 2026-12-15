@@ -71,7 +71,7 @@ def _gui(minimized: bool) -> int:
     from PySide6.QtNetwork import QLocalServer, QLocalSocket
     from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
-    from .autostart import ICON_PATH
+    from .autostart import ICON_PATH, TRAY_ICON_NAME
     from .controller import Controller
     from .ui import theme
     from .ui.main_window import MainWindow
@@ -121,7 +121,7 @@ def _gui(minimized: bool) -> int:
     def setup_tray() -> bool:
         if not QSystemTrayIcon.isSystemTrayAvailable():
             return False
-        tray = QSystemTrayIcon(icon, app)
+        tray = QSystemTrayIcon(QIcon.fromTheme(TRAY_ICON_NAME, icon), app)
         tray.setToolTip(APP_NAME)
         menu = QMenu()
         menu.addAction("Open G610 Control", show_window)

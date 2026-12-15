@@ -15,7 +15,7 @@ The `046d:c333` variant is recognised too but has not been tried.
 ```
 
 Requirements: Python 3.10+ and PySide6 (`pacman -S pyside6`). To add it to the
-application menu:
+application menu and install the tray icon that follows your panel colour:
 
 ```bash
 ./install.sh
